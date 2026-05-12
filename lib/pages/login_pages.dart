@@ -19,16 +19,13 @@ class _LoginPagesState extends State<LoginPages> {
     String password = passwordController.text.trim();
 
     if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("All fields required ❌")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("All fields required ❌"),
+          backgroundColor: Colors.red,
+        ),
+      );
       return;
-    }
-
-    if (isLogin) {
-      // 
-    } else {
-      // 
     }
   }
 
@@ -40,84 +37,155 @@ class _LoginPagesState extends State<LoginPages> {
 
   @override
   Widget build(BuildContext context) {
+    const hnOrange = Color.fromRGBO(255, 102, 0, 1);
+
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 207, 205, 205),
+
       appBar: AppBar(
-        title: Text(isLogin ? "Login" : "Create Account"),
+        backgroundColor: hnOrange,
+        title: Text(
+          isLogin ? "Login" : "Create Account",
+          style: const TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         centerTitle: true,
       ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              isLogin ? "Welcome Back 👋" : "Create New Account 🆕",
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
             ),
 
-            const SizedBox(height: 25),
-
-            // Email
-            TextField(
-              controller: emailController,
-              decoration: const InputDecoration(
-                labelText: "Email",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.email),
-              ),
-            ),
-            const SizedBox(height: 15),
-
-            if (!isLogin) ...[
-              TextField(
-                controller: phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: "Phone Number",
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.phone),
+            child: Column(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(25),                    
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(25),
+                    child: Image.asset(
+                      "assets/icon.jpeg",
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 30),
 
-              const SizedBox(height: 15),
-            ],
+                // Email
+                TextField(
+                  controller: emailController,
+                  decoration: InputDecoration(
+                    labelText: "Email",
+                    prefixIcon: const Icon(Icons.email, color: hnOrange),
 
-            // Password
-            TextField(
-              controller: passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: "Password",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.lock),
-              ),
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: hnOrange, width: 2),
+                    ),
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                // Phone
+                if (!isLogin) ...[
+                  TextField(
+                    controller: phoneController,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      labelText: "Phone Number",
+                      prefixIcon: const Icon(Icons.phone, color: hnOrange),
+
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: hnOrange, width: 2),
+                      ),
+
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 15),
+                ],
+
+                // Password
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: "Password",
+                    prefixIcon: const Icon(Icons.lock, color: hnOrange),
+
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(color: hnOrange, width: 2),
+                    ),
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                // Button
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: hnOrange,
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+
+                    onPressed: submit,
+
+                    child: Text(
+                      isLogin ? "Login" : "Create Account",
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                TextButton(
+                  onPressed: toggle,
+                  child: Text(
+                    isLogin
+                        ? "Don't have an account? Create one"
+                        : "Already have an account? Login",
+                    style: const TextStyle(
+                      color: hnOrange,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
-
-            const SizedBox(height: 25),
-
-            // Button
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: submit,
-                child: Text(isLogin ? "Login" : "Create Account"),
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            // Toggle
-            TextButton(
-              onPressed: toggle,
-              child: Text(
-                isLogin
-                    ? "Don't have an account? Create one"
-                    : "Already have an account? Login",
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

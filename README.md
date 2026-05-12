@@ -21,7 +21,11 @@ A simple Flutter application that fetches and displays top stories from the Hack
 
 ### Login Screen
 
-![Login Screen](screenshots/login.jpg)
+![Login Screen](screenshots/login.png)
+
+### Create Account Screen
+
+![Login Screen](screenshots/create_account.png)
 
 ---
 
